@@ -57,19 +57,19 @@ const UPCOMING_GAMES = [
 ];
 
 const LEADERBOARD = {
-  publishedDate: '16/11/2026',
+  publishedDate: '18/11/2026',
   teams: [
     { pos:  1, name: "POTTEKESTAMP",    gsp: 9, gew: 8, gel: 1, verl: 0, goalsFor: 93, goalsAgainst: 31, saldo:  62, ptn: 25 },
-    { pos:  2, name: "DE WEKE TINGELS", gsp: 9, gew: 8, gel: 0, verl: 1, goalsFor: 87, goalsAgainst: 36, saldo:  51, ptn: 24 },
-    { pos:  3, name: "BALKANOS",        gsp: 8, gew: 7, gel: 1, verl: 0, goalsFor: 74, goalsAgainst: 29, saldo:  45, ptn: 22 },
+    { pos:  2, name: "BALKANOS",        gsp: 9, gew: 8, gel: 1, verl: 0, goalsFor: 88, goalsAgainst: 32, saldo:  56, ptn: 25 },
+    { pos:  3, name: "DE WEKE TINGELS", gsp: 9, gew: 8, gel: 0, verl: 1, goalsFor: 87, goalsAgainst: 36, saldo:  51, ptn: 24 },
     { pos:  4, name: "BIEMEN",          gsp: 9, gew: 6, gel: 0, verl: 3, goalsFor: 63, goalsAgainst: 36, saldo:  27, ptn: 18 },
     { pos:  5, name: "REZZEKES TEGEN",  gsp: 9, gew: 5, gel: 0, verl: 4, goalsFor: 104, goalsAgainst: 50, saldo:  54, ptn: 15 },
-    { pos:  6, name: "LA FAMILIA",      gsp: 8, gew: 4, gel: 1, verl: 3, goalsFor: 61, goalsAgainst: 34, saldo:  27, ptn: 13 },
+    { pos:  6, name: "LA FAMILIA",      gsp: 9, gew: 4, gel: 1, verl: 4, goalsFor: 64, goalsAgainst: 48, saldo:  16, ptn: 13 },
     { pos:  7, name: "COCKY'S",         gsp: 9, gew: 4, gel: 0, verl: 5, goalsFor: 75, goalsAgainst: 49, saldo:  26, ptn: 12 },
     { pos:  8, name: "DE SKOETEN",      gsp: 9, gew: 3, gel: 0, verl: 6, goalsFor: 37, goalsAgainst: 73, saldo: -36, ptn:  9 },
-    { pos:  9, name: "GALACTICOS",      gsp: 8, gew: 0, gel: 1, verl: 7, goalsFor: 29, goalsAgainst: 54, saldo: -25, ptn:  1 },
+    { pos:  9, name: "GALACTICOS",      gsp: 9, gew: 1, gel: 1, verl: 7, goalsFor: 32, goalsAgainst: 56, saldo: -24, ptn:  4 },
     { pos: 10, name: "STB85",           gsp: 9, gew: 0, gel: 1, verl: 8, goalsFor: 19, goalsAgainst: 126, saldo: -107, ptn:  1 },
-    { pos: 11, name: "BLACK'XTRAS",     gsp: 9, gew: 0, gel: 1, verl: 8, goalsFor: 21, goalsAgainst: 145, saldo: -124, ptn:  1 },
+    { pos: 11, name: "BLACK'XTRAS",     gsp: 10, gew: 0, gel: 1, verl: 9, goalsFor: 23, goalsAgainst: 148, saldo: -125, ptn:  1 },
   ]
 };
 
@@ -147,8 +147,8 @@ const LEAGUE_MATCHES = [
   { week: 10, home: 'POTTEKESTAMP', away: 'BIEMEN',        scoreHome:  6, scoreAway:  4 },
   { week: 10, home: 'DE WEKE TINGELS', away: 'REZZEKES TEGEN', scoreHome: 14, scoreAway:  9 },
   { week: 10, home: 'DE SKOETEN',  away: 'STB85',          scoreHome:  4, scoreAway:  2 },
-  { week: 10, home: 'LA FAMILIA',  away: 'BALKANOS',       date: '18/11/2026', time: '21:00' },
-  { week: 10, home: 'GALACTICOS',  away: "BLACK'XTRAS",    date: '18/11/2026', time: '22:00' },
+  { week: 10, home: 'LA FAMILIA',  away: 'BALKANOS',       scoreHome:  3, scoreAway: 14 },
+  { week: 10, home: 'GALACTICOS',  away: "BLACK'XTRAS",    scoreHome:  3, scoreAway:  2 },
 
   { week: 11, bye: "BLACK'XTRAS" },
   { week: 11, home: 'DE WEKE TINGELS', away: 'POTTEKESTAMP', date: '23/11/2026', time: '20:00' },
