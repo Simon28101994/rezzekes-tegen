@@ -465,7 +465,7 @@ function renderLeagueMatches() {
       const awaySelf = m.away === 'REZZEKES TEGEN';
       const isPlayed = m.scoreHome !== undefined;
       const middle    = isPlayed
-        ? `<strong>${m.scoreHome} – ${m.scoreAway}</strong>`
+        ? `<strong>${m.scoreHome} – ${m.scoreAway}</strong>${m.forfeit ? ' <span style="color:var(--muted);font-size:0.75rem;">(forfait)</span>' : ''}`
         : `<span style="color:var(--muted);">${m.date}${m.time ? ' · ' + m.time : ''}</span>`;
 
       let matchIdx;

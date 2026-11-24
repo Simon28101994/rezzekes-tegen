@@ -152,7 +152,7 @@ const LEAGUE_MATCHES = [
   { week: 11, bye: "BLACK'XTRAS" },
   { week: 11, home: 'DE WEKE TINGELS', away: 'POTTEKESTAMP', scoreHome:  8, scoreAway:  4 },
   { week: 11, home: 'GALACTICOS',  away: 'STB85',          scoreHome:  5, scoreAway:  5 },
-  { week: 11, home: 'LA FAMILIA',  away: 'REZZEKES TEGEN', scoreHome:  0, scoreAway: 10 },
+  { week: 11, home: 'LA FAMILIA',  away: 'REZZEKES TEGEN', scoreHome:  0, scoreAway: 10, forfeit: true },
   { week: 11, home: 'DE SKOETEN',  away: 'BIEMEN',         date: '25/11/2026', time: '21:00' },
   { week: 11, home: "COCKY'S",     away: 'BALKANOS',       date: '25/11/2026', time: '22:00' },
 
