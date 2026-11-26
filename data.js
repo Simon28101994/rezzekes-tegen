@@ -52,7 +52,7 @@ const PLAYERS = [
 const UPCOMING_GAMES = [
   { date: '02/12/2026', time: '22:00', opponent: 'Balkanos',         home: true  },
   { date: '16/12/2026', time: '22:00', opponent: 'Pottekestamp',     home: false },
-  { date: '21/12/2026', time: '22:00', opponent: 'Galacticos',       home: true  },
+  { date: '21/12/2026', time: '22:00', opponent: 'Galacticos',       home: false },
 ];
 
 const LEADERBOARD = {
@@ -178,11 +178,11 @@ const LEAGUE_MATCHES = [
   { week: 14, home: 'POTTEKESTAMP',   away: 'REZZEKES TEGEN', date: '16/12/2026', time: '22:00' },
 
   { week: 15, bye: 'DE WEKE TINGELS' },
-  { week: 15, home: 'BALKANOS',       away: "BLACK'XTRAS",    date: '21/12/2026', time: '20:00' },
-  { week: 15, home: 'STB85',          away: "COCKY'S",        date: '21/12/2026', time: '21:00' },
-  { week: 15, home: 'REZZEKES TEGEN', away: 'GALACTICOS',     date: '21/12/2026', time: '22:00' },
-  { week: 15, home: 'BIEMEN',         away: 'LA FAMILIA',     date: '06/01/2027', time: '21:00' },
-  { week: 15, home: 'POTTEKESTAMP',   away: 'DE SKOETEN',     date: '06/01/2027', time: '22:00' },
+  { week: 15, home: "BLACK'XTRAS",    away: 'BALKANOS',          date: '21/12/2026', time: '20:00' },
+  { week: 15, home: "COCKY'S",        away: 'STB85',                 date: '21/12/2026', time: '21:00' },
+  { week: 15, home: 'GALACTICOS',     away: 'REZZEKES TEGEN',     date: '21/12/2026', time: '22:00' },
+  { week: 15, home: 'LA FAMILIA',     away: 'BIEMEN',             date: '06/01/2027', time: '21:00' },
+  { week: 15, home: 'DE SKOETEN',     away: 'POTTEKESTAMP',       date: '06/01/2027', time: '22:00' },
 ];
 
 const MATCHES = [
