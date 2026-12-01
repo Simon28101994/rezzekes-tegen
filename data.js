@@ -42,8 +42,6 @@ const PLAYERS = [
   { nr: 91, firstName: 'Kevin',     lastName: 'Vanhuffelen'        },
 ];
 
-// ── Leaderboard ───────────────────────────────────────────────
-// Update this after each official ranking publication.
 // ── Upcoming games ───────────────────────────────────────────
 // Add future fixtures here as they're announced (e.g. from the
 // club's .ics schedule). Once a game is played, remove it here
@@ -55,6 +53,8 @@ const UPCOMING_GAMES = [
   { date: '21/12/2026', time: '22:00', opponent: 'Galacticos',       home: false },
 ];
 
+// ── Leaderboard ───────────────────────────────────────────────
+// Update this after each official ranking publication.
 const LEADERBOARD = {
   // Computed locally: official 24-11 table + week 12 results of 30/11 (the 25/11 results are still missing).
   // Replace with the real published table once available.
@@ -77,9 +77,9 @@ const LEADERBOARD = {
 // ── League matches ───────────────────────────────────────────
 // Every match across the full competition (not just ours), grouped
 // by week. Add "bye: 'TEAM'" for the team that had no game that
-// week. A played match has scoreHome/scoreAway; a scheduled-but-not
-// -yet-played match has date/time instead — fill in the score once
-// it's known and drop the date/time (or keep it, it's just unused).
+// week. A played match has scoreHome/scoreAway (plus forfeit: true if
+// it was a forfeit); a scheduled-but-not-yet-played match has
+// date/time instead — replace those with the score once it's known.
 const LEAGUE_MATCHES = [
   { week: 1, bye: 'BALKANOS' },
   { week: 1, home: "COCKY'S",     away: 'REZZEKES TEGEN',  scoreHome:  3, scoreAway: 13 },
@@ -413,15 +413,5 @@ const MATCHES = [
       { nr: 91, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Kevin Vanhuffelen
     ]
   },
-  // Add a match object here after each game:
-  // {
-  //   date: 'DD/MM/YYYY',
-  //   opponent: 'Club naam',
-  //   goalsFor: 0,
-  //   goalsAgainst: 0,
-  //   players: [
-  //     { nr: 1,  present: true,  goals: 0, yellowCards: 0, redCards: 0 },
-  //     ...
-  //   ]
-  // },
+  // Add a match object here after each game (structure: see top of file).
 ];

@@ -13,15 +13,24 @@ dependencies — just `index.html` (structure + all CSS inline), `app.js`
   (present, goals, cards). Drives the match history tab and all player stats.
 - `UPCOMING_GAMES` – our future fixtures. Move an entry out of here and into
   `MATCHES` once it's been played.
-- `LEADERBOARD` – the official league standings table, copied verbatim from
-  the club's published "Klassement" image after each round. Don't compute
-  this locally — always source it from the latest screenshot/table given.
+- `LEADERBOARD` – the league standings. An official "Klassement" image is
+  the source of truth: copy it verbatim. When only results are given,
+  compute the table from the previous one (sort: points, then goal
+  difference), add a "Computed locally" comment, and replace it as soon as
+  the official table arrives. Either way, check it against the sum of all
+  played `LEAGUE_MATCHES` and that total goals for equal goals against.
 - `LEAGUE_MATCHES` – every match in the competition (not just ours), grouped
   by `week`, plus a `{ week, bye: 'TEAM' }` entry for the team sitting out
   that week. Sourced from the league's own weekly results list. Entries
   with `date`/`time` and no score are future fixtures: they also feed the
   Agenda tab (`.ics` download). A catch-up round uses a fractional `week`
-  (e.g. `9.5`) plus a `label` on one of its entries.
+  (e.g. `9.5`) plus a `label` on one of its entries. Every team appears
+  once per full week, and a return fixture swaps home and away. A forfeit
+  keeps its score with `forfeit: true`.
+
+For our own matches, player goals must add up to `goalsFor`; ask for
+missing scorers instead of guessing. A forfeit gets no `MATCHES` entry. If
+a pasted score contradicts the official table, say so.
 
 Everything else (`app.js`, the HTML structure) rarely needs touching for a
 routine data update.
@@ -29,7 +38,10 @@ routine data update.
 Whenever `app.js` or `data.js` changes, bump the `?v=N` query on their
 `<script>` tags at the bottom of `index.html` — the site is served with no
 cache-busting otherwise, so returning visitors' browsers can keep serving a
-stale script after a deploy.
+stale script after a deploy. For a changed `logo.png`, bump its `?v=N` too.
+
+If you edit data with a script, confirm the script succeeded before
+committing.
 
 ## Testing changes
 

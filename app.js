@@ -3,11 +3,6 @@
    ════════════════════════════════════════════════════════════ */
 
 // ── Helpers ──────────────────────────────────────────────────
-function playerName(nr) {
-  const p = PLAYERS.find(x => x.nr === nr);
-  return p ? `${p.firstName} ${p.lastName}` : `Speler #${nr}`;
-}
-
 function matchResult(goalsFor, goalsAgainst) {
   if (goalsFor > goalsAgainst) return { label: 'Win',  cls: 'badge-win'  };
   if (goalsFor < goalsAgainst) return { label: 'Verlies', cls: 'badge-loss' };
