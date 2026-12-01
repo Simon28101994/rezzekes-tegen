@@ -55,9 +55,9 @@ function renderSummary(stats) {
     <div class="stat-card"><div class="value">${wins}</div><div class="label">Gewonnen</div></div>
     <div class="stat-card"><div class="value">${draws}</div><div class="label">Gelijk</div></div>
     <div class="stat-card"><div class="value">${losses}</div><div class="label">Verloren</div></div>
+    ${forfeitCt ? `<div class="stat-card"><div class="value">${forfeitCt}</div><div class="label">Forfait</div></div>` : ''}
     <div class="stat-card"><div class="value">${gf}</div><div class="label">Goals voor</div></div>
     <div class="stat-card"><div class="value">${ga}</div><div class="label">Goals tegen</div></div>
-    ${forfeitCt ? `<div class="stat-card"><div class="value">${forfeitCt}</div><div class="label">Forfait</div></div>` : ''}
   `;
 }
 
