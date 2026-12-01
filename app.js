@@ -41,6 +41,10 @@ function ourForfeits() {
     (m.home === 'REZZEKES TEGEN' || m.away === 'REZZEKES TEGEN'));
 }
 
+function forfeitWon(m) {
+  return m.home === 'REZZEKES TEGEN' ? m.scoreHome > m.scoreAway : m.scoreAway > m.scoreHome;
+}
+
 // ── Summary boxes ────────────────────────────────────────────
 function renderSummary(stats) {
   const wins   = MATCHES.filter(m => m.goalsFor > m.goalsAgainst).length;
@@ -48,14 +52,15 @@ function renderSummary(stats) {
   const draws  = MATCHES.filter(m => m.goalsFor === m.goalsAgainst).length;
   const gf     = MATCHES.reduce((a, m) => a + (m.goalsFor || 0), 0);
   const ga     = MATCHES.reduce((a, m) => a + (m.goalsAgainst || 0), 0);
-  const forfeitCt = ourForfeits().length;
+  const forfeits   = ourForfeits();
+  const forfeitWin = forfeits.filter(forfeitWon).length;
 
   document.getElementById('summary-boxes').innerHTML = `
     <div class="stat-card"><div class="value">${MATCHES.length}</div><div class="label">Gespeeld</div></div>
     <div class="stat-card"><div class="value">${wins}</div><div class="label">Gewonnen</div></div>
     <div class="stat-card"><div class="value">${draws}</div><div class="label">Gelijk</div></div>
     <div class="stat-card"><div class="value">${losses}</div><div class="label">Verloren</div></div>
-    ${forfeitCt ? `<div class="stat-card"><div class="value">${forfeitCt}</div><div class="label">Forfait</div></div>` : ''}
+    ${forfeits.length ? `<div class="stat-card"><div class="value">${forfeitWin} – ${forfeits.length - forfeitWin}</div><div class="label">Forfait (W – V)</div></div>` : ''}
     <div class="stat-card"><div class="value">${gf}</div><div class="label">Goals voor</div></div>
     <div class="stat-card"><div class="value">${ga}</div><div class="label">Goals tegen</div></div>
   `;
@@ -97,7 +102,7 @@ function renderMatches() {
         <td class="match-date">${m.date}</td>
         <td>${opponent}</td>
         <td><strong>${home ? m.scoreHome : m.scoreAway} – ${home ? m.scoreAway : m.scoreHome}</strong></td>
-        <td><span class="badge badge-forfeit">Forfait</span></td>
+        <td><span class="badge ${forfeitWon(m) ? 'badge-win' : 'badge-loss'} badge-forfeit">Forfait ${forfeitWon(m) ? 'winst' : 'verlies'}</span></td>
         <td>–</td>
         <td></td>
       `;
