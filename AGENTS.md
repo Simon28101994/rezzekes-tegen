@@ -26,7 +26,8 @@ dependencies — just `index.html` (structure + all CSS inline), `app.js`
   Agenda tab (`.ics` download). A catch-up round uses a fractional `week`
   (e.g. `9.5`) plus a `label` on one of its entries. Every team appears
   once per full week, and a return fixture swaps home and away. A forfeit
-  keeps its score with `forfeit: true`.
+  keeps its score with `forfeit: true` plus a `date`; our own forfeits then
+  show in the match history without counting in any stats.
 
 For our own matches, player goals must add up to `goalsFor`; ask for
 missing scorers instead of guessing. A forfeit gets no `MATCHES` entry. If

@@ -77,8 +77,8 @@ const LEADERBOARD = {
 // ── League matches ───────────────────────────────────────────
 // Every match across the full competition (not just ours), grouped
 // by week. Add "bye: 'TEAM'" for the team that had no game that
-// week. A played match has scoreHome/scoreAway (plus forfeit: true if
-// it was a forfeit); a scheduled-but-not-yet-played match has
+// week. A played match has scoreHome/scoreAway (a forfeit also gets
+// forfeit: true and its date); a scheduled-but-not-yet-played match has
 // date/time instead — replace those with the score once it's known.
 const LEAGUE_MATCHES = [
   { week: 1, bye: 'BALKANOS' },
@@ -154,7 +154,7 @@ const LEAGUE_MATCHES = [
   { week: 11, bye: "BLACK'XTRAS" },
   { week: 11, home: 'DE WEKE TINGELS', away: 'POTTEKESTAMP', scoreHome:  8, scoreAway:  4 },
   { week: 11, home: 'GALACTICOS',  away: 'STB85',          scoreHome:  5, scoreAway:  5 },
-  { week: 11, home: 'LA FAMILIA',  away: 'REZZEKES TEGEN', scoreHome:  0, scoreAway: 10, forfeit: true },
+  { week: 11, home: 'LA FAMILIA',  away: 'REZZEKES TEGEN', scoreHome:  0, scoreAway: 10, forfeit: true, date: '23/11/2026' },
   { week: 11, home: 'DE SKOETEN',  away: 'BIEMEN',         scoreHome:  3, scoreAway:  6 },
   { week: 11, home: "COCKY'S",     away: 'BALKANOS',       scoreHome:  3, scoreAway:  8 },
 

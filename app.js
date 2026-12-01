@@ -65,7 +65,11 @@ function renderMatches() {
   const empty = document.getElementById('match-empty');
   tbody.innerHTML = '';
 
-  if (!MATCHES.length) {
+  // Our forfeits are listed in the history but are not part of MATCHES or any stats
+  const forfeits = LEAGUE_MATCHES.filter(m => m.forfeit &&
+    (m.home === 'REZZEKES TEGEN' || m.away === 'REZZEKES TEGEN'));
+
+  if (!MATCHES.length && !forfeits.length) {
     document.getElementById('match-table').style.display = 'none';
     empty.style.display = 'block';
     return;
@@ -74,9 +78,27 @@ function renderMatches() {
   // Sort by date descending (most recent first), keep original indices
   const sorted = MATCHES
     .map((m, i) => ({ m, i }))
+    .concat(forfeits.map(m => ({ m, forfeit: true })))
     .sort((a, b) => parseDate(b.m.date) - parseDate(a.m.date));
 
-  sorted.forEach(({ m, i }) => {
+  sorted.forEach(({ m, i, forfeit }) => {
+    if (forfeit) {
+      const home     = m.home === 'REZZEKES TEGEN';
+      const opponent = (home ? m.away : m.home).toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+      const tr       = document.createElement('tr');
+      tr.innerHTML   = `
+        <td>–</td>
+        <td class="match-date">${m.date}</td>
+        <td>${opponent}</td>
+        <td><strong>${home ? m.scoreHome : m.scoreAway} – ${home ? m.scoreAway : m.scoreHome}</strong></td>
+        <td><span class="badge badge-forfeit">Forfait</span></td>
+        <td>–</td>
+        <td></td>
+      `;
+      tbody.appendChild(tr);
+      return;
+    }
+
     const res       = matchResult(m.goalsFor, m.goalsAgainst);
     const presentCt = (m.players || []).filter(p => p.present).length;
     const tr        = document.createElement('tr');
