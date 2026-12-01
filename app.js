@@ -35,6 +35,12 @@ function buildStats() {
   return { totalGoals, totalYellow, totalRed, attendance };
 }
 
+// Our forfeits are shown, but are not part of MATCHES or the played/goal stats
+function ourForfeits() {
+  return LEAGUE_MATCHES.filter(m => m.forfeit &&
+    (m.home === 'REZZEKES TEGEN' || m.away === 'REZZEKES TEGEN'));
+}
+
 // ── Summary boxes ────────────────────────────────────────────
 function renderSummary(stats) {
   const wins   = MATCHES.filter(m => m.goalsFor > m.goalsAgainst).length;
@@ -42,6 +48,7 @@ function renderSummary(stats) {
   const draws  = MATCHES.filter(m => m.goalsFor === m.goalsAgainst).length;
   const gf     = MATCHES.reduce((a, m) => a + (m.goalsFor || 0), 0);
   const ga     = MATCHES.reduce((a, m) => a + (m.goalsAgainst || 0), 0);
+  const forfeitCt = ourForfeits().length;
 
   document.getElementById('summary-boxes').innerHTML = `
     <div class="stat-card"><div class="value">${MATCHES.length}</div><div class="label">Gespeeld</div></div>
@@ -50,6 +57,7 @@ function renderSummary(stats) {
     <div class="stat-card"><div class="value">${losses}</div><div class="label">Verloren</div></div>
     <div class="stat-card"><div class="value">${gf}</div><div class="label">Goals voor</div></div>
     <div class="stat-card"><div class="value">${ga}</div><div class="label">Goals tegen</div></div>
+    ${forfeitCt ? `<div class="stat-card"><div class="value">${forfeitCt}</div><div class="label">Forfait</div></div>` : ''}
   `;
 }
 
@@ -65,9 +73,7 @@ function renderMatches() {
   const empty = document.getElementById('match-empty');
   tbody.innerHTML = '';
 
-  // Our forfeits are listed in the history but are not part of MATCHES or any stats
-  const forfeits = LEAGUE_MATCHES.filter(m => m.forfeit &&
-    (m.home === 'REZZEKES TEGEN' || m.away === 'REZZEKES TEGEN'));
+  const forfeits = ourForfeits();
 
   if (!MATCHES.length && !forfeits.length) {
     document.getElementById('match-table').style.display = 'none';
