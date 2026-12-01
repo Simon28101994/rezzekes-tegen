@@ -56,17 +56,19 @@ const UPCOMING_GAMES = [
 ];
 
 const LEADERBOARD = {
-  publishedDate: '24/11/2026',
+  // Computed locally: official 24-11 table + week 12 results of 30/11 (the 25/11 results are still missing).
+  // Replace with the real published table once available.
+  publishedDate: '30/11/2026',
   teams: [
-    { pos:  1, name: "DE WEKE TINGELS", gsp: 10, gew: 9, gel: 0, verl: 1, goalsFor:  95, goalsAgainst: 40, saldo:  55, ptn: 27 },
-    { pos:  2, name: "BALKANOS",        gsp: 9, gew: 8, gel: 1, verl: 0, goalsFor:  88, goalsAgainst: 32, saldo:  56, ptn: 25 },
-    { pos:  3, name: "POTTEKESTAMP",    gsp: 10, gew: 8, gel: 1, verl: 1, goalsFor:  97, goalsAgainst: 39, saldo:  58, ptn: 25 },
-    { pos:  4, name: "REZZEKES TEGEN",  gsp: 10, gew: 6, gel: 0, verl: 4, goalsFor: 114, goalsAgainst: 50, saldo:  64, ptn: 18 },
-    { pos:  5, name: "BIEMEN",          gsp: 9, gew: 6, gel: 0, verl: 3, goalsFor:  63, goalsAgainst: 36, saldo:  27, ptn: 18 },
-    { pos:  6, name: "LA FAMILIA",      gsp: 10, gew: 4, gel: 1, verl: 5, goalsFor:  64, goalsAgainst: 58, saldo:   6, ptn: 13 },
-    { pos:  7, name: "COCKY'S",         gsp: 9, gew: 4, gel: 0, verl: 5, goalsFor:  75, goalsAgainst: 49, saldo:  26, ptn: 12 },
-    { pos:  8, name: "DE SKOETEN",      gsp: 9, gew: 3, gel: 0, verl: 6, goalsFor:  37, goalsAgainst: 73, saldo: -36, ptn:  9 },
-    { pos:  9, name: "GALACTICOS",      gsp: 10, gew: 1, gel: 2, verl: 7, goalsFor:  37, goalsAgainst: 61, saldo: -24, ptn:  5 },
+    { pos:  1, name: "DE WEKE TINGELS", gsp: 11, gew: 10, gel: 0, verl: 1, goalsFor: 101, goalsAgainst:  44, saldo:   57, ptn: 30 },
+    { pos:  2, name: "POTTEKESTAMP",    gsp: 11, gew: 8, gel: 1, verl: 2, goalsFor: 101, goalsAgainst:  45, saldo:   56, ptn: 25 },
+    { pos:  3, name: "BALKANOS",        gsp: 9, gew: 8, gel: 1, verl: 0, goalsFor:  88, goalsAgainst:  32, saldo:   56, ptn: 25 },
+    { pos:  4, name: "REZZEKES TEGEN",  gsp: 10, gew: 6, gel: 0, verl: 4, goalsFor: 114, goalsAgainst:  50, saldo:   64, ptn: 18 },
+    { pos:  5, name: "BIEMEN",          gsp: 9, gew: 6, gel: 0, verl: 3, goalsFor:  63, goalsAgainst:  36, saldo:   27, ptn: 18 },
+    { pos:  6, name: "LA FAMILIA",      gsp: 11, gew: 5, gel: 1, verl: 5, goalsFor:  72, goalsAgainst:  62, saldo:   10, ptn: 16 },
+    { pos:  7, name: "COCKY'S",         gsp: 10, gew: 5, gel: 0, verl: 5, goalsFor:  81, goalsAgainst:  53, saldo:   28, ptn: 15 },
+    { pos:  8, name: "DE SKOETEN",      gsp: 10, gew: 3, gel: 0, verl: 7, goalsFor:  41, goalsAgainst:  81, saldo:  -40, ptn:  9 },
+    { pos:  9, name: "GALACTICOS",      gsp: 11, gew: 1, gel: 2, verl: 8, goalsFor:  41, goalsAgainst:  67, saldo:  -26, ptn:  5 },
     { pos: 10, name: "STB85",           gsp: 10, gew: 0, gel: 2, verl: 8, goalsFor:  24, goalsAgainst: 131, saldo: -107, ptn:  2 },
     { pos: 11, name: "BLACK'XTRAS",     gsp: 10, gew: 0, gel: 1, verl: 9, goalsFor:  23, goalsAgainst: 148, saldo: -125, ptn:  1 },
   ]
@@ -157,9 +159,9 @@ const LEAGUE_MATCHES = [
   { week: 11, home: "COCKY'S",     away: 'BALKANOS',       date: '25/11/2026', time: '22:00' },
 
   { week: 12, bye: 'STB85' },
-  { week: 12, home: 'DE SKOETEN',     away: 'LA FAMILIA',     date: '30/11/2026', time: '20:00' },
-  { week: 12, home: 'DE WEKE TINGELS', away: 'GALACTICOS',     date: '30/11/2026', time: '21:00' },
-  { week: 12, home: 'POTTEKESTAMP',   away: "COCKY'S",        date: '30/11/2026', time: '22:00' },
+  { week: 12, home: 'DE SKOETEN',     away: 'LA FAMILIA',     scoreHome:  4, scoreAway:  8 },
+  { week: 12, home: 'DE WEKE TINGELS', away: 'GALACTICOS',     scoreHome:  6, scoreAway:  4 },
+  { week: 12, home: 'POTTEKESTAMP',   away: "COCKY'S",        scoreHome:  4, scoreAway:  6 },
   { week: 12, home: 'BIEMEN',         away: "BLACK'XTRAS",    date: '02/12/2026', time: '21:00' },
   { week: 12, home: 'REZZEKES TEGEN', away: 'BALKANOS',       date: '02/12/2026', time: '22:00' },
 
