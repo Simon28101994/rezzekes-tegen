@@ -424,8 +424,8 @@ const MATCHES = [
       { nr:  3, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Yune De Donder
       { nr:  4, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Thomas Heyvaert
       { nr:  5, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Jeroen De Backer
-      { nr:  6, present: true,  goals: 2, yellowCards: 0, redCards: 0 }, // Jens Du Mongh
-      { nr:  8, present: true,  goals: 0, yellowCards: 0, redCards: 0 }, // Vincent De Spiegeleer
+      { nr:  6, present: true,  goals: 2, yellowCards: 1, redCards: 0 }, // Jens Du Mongh
+      { nr:  8, present: true,  goals: 0, yellowCards: 1, redCards: 0 }, // Vincent De Spiegeleer
       { nr:  9, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Perry Van Den Branden
       { nr: 10, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Joran Lemaire
       { nr: 11, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Jeroen Somers
