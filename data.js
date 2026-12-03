@@ -48,7 +48,6 @@ const PLAYERS = [
 // and add the result as a new entry in MATCHES below.
 // Each game: { date: 'DD/MM/YYYY', time: 'HH:MM', opponent: 'Club naam', home: true/false }
 const UPCOMING_GAMES = [
-  { date: '02/12/2026', time: '22:00', opponent: 'Balkanos',         home: true  },
   { date: '16/12/2026', time: '22:00', opponent: 'Pottekestamp',     home: false },
   { date: '21/12/2026', time: '22:00', opponent: 'Galacticos',       home: false },
 ];
@@ -56,15 +55,15 @@ const UPCOMING_GAMES = [
 // ── Leaderboard ───────────────────────────────────────────────
 // Update this after each official ranking publication.
 const LEADERBOARD = {
-  // Computed locally: official 24-11 table + results of 25/11 and 30/11.
+  // Computed locally: official 24-11 table + all results up to 02/12 (Biemen-Black'Xtras of 02/12 still missing).
   // Replace with the real published table once available.
-  publishedDate: '30/11/2026',
+  publishedDate: '02/12/2026',
   teams: [
-    { pos:  1, name: "DE WEKE TINGELS", gsp: 11, gew: 10, gel: 0, verl: 1, goalsFor: 101, goalsAgainst:  44, saldo:   57, ptn: 30 },
-    { pos:  2, name: "BALKANOS",        gsp: 10, gew: 9, gel: 1, verl: 0, goalsFor:  96, goalsAgainst:  35, saldo:   61, ptn: 28 },
+    { pos:  1, name: "BALKANOS",        gsp: 11, gew: 10, gel: 1, verl: 0, goalsFor: 105, goalsAgainst:  39, saldo:   66, ptn: 31 },
+    { pos:  2, name: "DE WEKE TINGELS", gsp: 11, gew: 10, gel: 0, verl: 1, goalsFor: 101, goalsAgainst:  44, saldo:   57, ptn: 30 },
     { pos:  3, name: "POTTEKESTAMP",    gsp: 11, gew: 8, gel: 1, verl: 2, goalsFor: 101, goalsAgainst:  45, saldo:   56, ptn: 25 },
     { pos:  4, name: "BIEMEN",          gsp: 10, gew: 7, gel: 0, verl: 3, goalsFor:  69, goalsAgainst:  39, saldo:   30, ptn: 21 },
-    { pos:  5, name: "REZZEKES TEGEN",  gsp: 10, gew: 6, gel: 0, verl: 4, goalsFor: 114, goalsAgainst:  50, saldo:   64, ptn: 18 },
+    { pos:  5, name: "REZZEKES TEGEN",  gsp: 11, gew: 6, gel: 0, verl: 5, goalsFor: 118, goalsAgainst:  59, saldo:   59, ptn: 18 },
     { pos:  6, name: "LA FAMILIA",      gsp: 11, gew: 5, gel: 1, verl: 5, goalsFor:  72, goalsAgainst:  62, saldo:   10, ptn: 16 },
     { pos:  7, name: "COCKY'S",         gsp: 11, gew: 5, gel: 0, verl: 6, goalsFor:  84, goalsAgainst:  61, saldo:   23, ptn: 15 },
     { pos:  8, name: "DE SKOETEN",      gsp: 11, gew: 3, gel: 0, verl: 8, goalsFor:  44, goalsAgainst:  87, saldo:  -43, ptn:  9 },
@@ -163,7 +162,7 @@ const LEAGUE_MATCHES = [
   { week: 12, home: 'DE WEKE TINGELS', away: 'GALACTICOS',     scoreHome:  6, scoreAway:  4 },
   { week: 12, home: 'POTTEKESTAMP',   away: "COCKY'S",        scoreHome:  4, scoreAway:  6 },
   { week: 12, home: 'BIEMEN',         away: "BLACK'XTRAS",    date: '02/12/2026', time: '21:00' },
-  { week: 12, home: 'REZZEKES TEGEN', away: 'BALKANOS',       date: '02/12/2026', time: '22:00' },
+  { week: 12, home: 'REZZEKES TEGEN', away: 'BALKANOS',       scoreHome:  4, scoreAway:  9 },
 
   { week: 13, bye: 'REZZEKES TEGEN' },
   { week: 13, home: 'LA FAMILIA',     away: 'GALACTICOS',     date: '07/12/2026', time: '20:00' },
@@ -411,6 +410,31 @@ const MATCHES = [
       { nr: 16, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Arno Buyl
       { nr: 17, present: true,  goals: 1, yellowCards: 0, redCards: 0 }, // Ozgur Kircil
       { nr: 91, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Kevin Vanhuffelen
+    ]
+  },
+  // ── Match 10 – 02/12/2026 ─────────────────────────────────
+  {
+    date: '02/12/2026',
+    opponent: 'Balkanos',
+    goalsFor: 4,
+    goalsAgainst: 9,
+    players: [
+      { nr:  1, present: true,  goals: 1, yellowCards: 0, redCards: 0 }, // Simon De Spiegeleer
+      { nr:  2, present: true,  goals: 1, yellowCards: 0, redCards: 0 }, // Matthias Bonte
+      { nr:  3, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Yune De Donder
+      { nr:  4, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Thomas Heyvaert
+      { nr:  5, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Jeroen De Backer
+      { nr:  6, present: true,  goals: 2, yellowCards: 0, redCards: 0 }, // Jens Du Mongh
+      { nr:  8, present: true,  goals: 0, yellowCards: 0, redCards: 0 }, // Vincent De Spiegeleer
+      { nr:  9, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Perry Van Den Branden
+      { nr: 10, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Joran Lemaire
+      { nr: 11, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Jeroen Somers
+      { nr: 12, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Jens De Rycke
+      { nr: 13, present: true,  goals: 0, yellowCards: 0, redCards: 0 }, // Lucas Van Droogenbroeck
+      { nr: 14, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Tayson Van Bellingen
+      { nr: 16, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Arno Buyl
+      { nr: 17, present: false, goals: 0, yellowCards: 0, redCards: 0 }, // Ozgur Kircil
+      { nr: 91, present: true,  goals: 0, yellowCards: 0, redCards: 0 }, // Kevin Vanhuffelen
     ]
   },
   // Add a match object here after each game (structure: see top of file).
